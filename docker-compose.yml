@@ -1,0 +1,34 @@
+#version: "3.8"
+
+services:
+  uber-db:
+    image: postgres:latest
+    container_name: uberapp_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+
+    volumes:
+      - uber-db-data:/var/lib/postgresql/data
+    networks:
+      - myNetwork
+
+  uber-service:
+    image: hrushi166/uber-service
+    container_name: uber-service
+    ports:
+      - "8080:8081"
+
+    networks:
+      - myNetwork
+    depends_on:
+      - uber-db
+
+volumes:
+  uber-db-data:
+
+networks:
+  myNetwork:
